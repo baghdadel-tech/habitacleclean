@@ -889,6 +889,19 @@
     transform: translateY(-2px);
   }
 
+  .form-note { font-size: 13px; line-height: 1.5; margin-bottom: 14px; }
+  .form-status {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: var(--cream-light);
+    border: 1px solid var(--copper);
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .form-status strong { display: block; }
+  .form-status a { color: inherit; font-weight: 600; text-decoration: underline; }
+
   .contact-info-block h3 {
     font-family: 'Fraunces', serif;
     font-size: 28px;
@@ -1911,7 +1924,7 @@
       <!-- FORMULAIRE -->
       <div class="contact-form">
         <h3>Demande de devis</h3>
-        <form onsubmit="event.preventDefault(); alert('Merci ! Je vous recontacte sous 24h. (Note : ce formulaire est en démo — à connecter à Formspree, Netlify Forms ou similaire avant mise en production.)');">
+        <form id="devisForm">
 
           <div class="form-group">
             <label for="name">Votre nom</label>
@@ -1953,7 +1966,13 @@
             <textarea id="message" name="message" placeholder="Taches, poils d'animaux, fumeur, etc."></textarea>
           </div>
 
+          <p class="form-note">Votre demande s'ouvre dans WhatsApp, déjà rédigée : il vous reste à appuyer sur Envoyer.</p>
           <button type="submit" class="form-submit">Demander un devis →</button>
+          <div class="form-status" id="devisStatus" role="status" hidden>
+            <strong>Dernière étape : appuyez sur Envoyer dans WhatsApp.</strong>
+            Rien ne s'est ouvert ? <a id="devisLink" href="https://wa.me/32486159175" target="_blank" rel="noopener">Ouvrir WhatsApp</a>
+            ou appelez le <a href="tel:+32486159175">+32 486 15 91 75</a>.
+          </div>
         </form>
       </div>
 
@@ -2053,6 +2072,30 @@
       img.addEventListener('error', markEmpty);
       if (img.complete && img.naturalWidth === 0) markEmpty();
     });
+  });
+
+  // Formulaire de devis : ouvre WhatsApp avec la demande déjà rédigée
+  document.getElementById('devisForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const value = id => document.getElementById(id).value.trim();
+    const choice = id => document.getElementById(id).selectedOptions[0].text;
+    const lines = [
+      'Bonjour, je souhaite un devis.',
+      '',
+      'Nom : ' + value('name'),
+      'Téléphone : ' + value('phone'),
+      'Véhicule : ' + choice('vehicle'),
+      'Prestation : ' + choice('service')
+    ];
+    if (value('message')) lines.push('Message : ' + value('message'));
+    const url = 'https://wa.me/32486159175?text=' + encodeURIComponent(lines.join('\n'));
+
+    document.getElementById('devisLink').href = url;
+    document.getElementById('devisStatus').hidden = false;
+
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url; // fenêtre bloquée : on ouvre dans le même onglet
   });
 
   // Smooth close menu mobile au clic
