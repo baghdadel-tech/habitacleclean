@@ -61,7 +61,8 @@
 }
 </script>
 
-<link rel="icon" type="image/svg+xml" href="logo/logo-embleme.svg">
+<link rel="icon" type="image/png" href="logo/favicon-hc.png">
+<link rel="apple-touch-icon" href="logo/logo-hc-160.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -368,7 +369,7 @@
     aspect-ratio: 1;
     border: 1px solid rgba(232, 226, 213, 0.15);
     border-radius: 8px;
-    padding: 60px;
+    padding: 34px;
     background: rgba(232, 226, 213, 0.03);
     display: flex;
     align-items: center;
@@ -1032,7 +1033,7 @@
     align-items: center;
     gap: 12px;
   }
-  .nav-logo .emblem { width: 34px; height: 34px; flex-shrink: 0; }
+  .nav-logo .emblem { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; }
   .wordmark { display: flex; flex-direction: column; line-height: 1; }
   .wordmark-main {
     font-family: 'Fraunces', serif;
@@ -1058,10 +1059,11 @@
     width: 100%;
   }
   .hero-brand .emblem {
-    width: 62%;
+    width: 100%;
     height: auto;
     aspect-ratio: 1;
-    filter: drop-shadow(0 18px 40px rgba(184, 117, 68, 0.25));
+    border-radius: 50%;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(184, 117, 68, 0.35);
   }
   .hero-brand-name {
     font-family: 'Fraunces', serif;
@@ -1101,7 +1103,7 @@
   .hero-rating .stars { color: #F4B400; letter-spacing: 2px; font-size: 15px; }
   .hero-rating:hover { opacity: 1; text-decoration: underline; }
 
-  .footer-emblem { width: 56px; height: 56px; margin: 0 auto 18px; display: block; }
+  .footer-emblem { width: 96px; height: 96px; margin: 0 auto 18px; display: block; border-radius: 50%; }
 
   /* ===== AVANT / APRÈS ===== */
   .ba-grid {
@@ -1211,6 +1213,16 @@
   .ba-caption p { font-size: 14px; opacity: 0.65; }
 
   .ba-grid.two { grid-template-columns: repeat(2, 1fr); }
+  .ba-feature {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    align-items: center;
+  }
+  .ba-feature .ba-compare { aspect-ratio: 900 / 1056; }
+  .ba-feature .ba-caption { padding: 40px 56px; }
+  .ba-feature .ba-caption h3 { font-size: 26px; margin: 14px 0 12px; }
+  .ba-feature .ba-caption p { font-size: 15px; line-height: 1.7; }
   .ba-proof {
     margin-top: 24px;
     display: grid;
@@ -1363,7 +1375,9 @@
     .why-grid, .pricing-grid, .process-grid, .services-list, .ba-grid, .ba-grid.two, .reviews-grid { grid-template-columns: 1fr; }
     .ba-proof { grid-template-columns: 1fr; }
     .ba-proof figcaption { padding: 28px 24px; }
-    .nav-logo .emblem { width: 30px; height: 30px; }
+    .ba-feature { grid-template-columns: 1fr; }
+    .ba-feature .ba-caption { padding: 24px; }
+    .nav-logo .emblem { width: 38px; height: 38px; }
     .wordmark-main { font-size: 19px; }
     .pricing-card.featured { transform: scale(1); }
     .service-item { grid-template-columns: 60px 1fr; }
@@ -1391,7 +1405,7 @@
 <nav class="navbar">
   <div class="navbar-inner">
     <a href="#" class="nav-logo" aria-label="Habitacle Clean — accueil">
-      <svg class="emblem"><use href="#hc-emblem"/></svg>
+      <img class="emblem" src="logo/logo-hc-160.jpg" alt="" width="44" height="44">
       <span class="wordmark">
         <span class="wordmark-main">Habitacle</span>
         <span class="wordmark-sub">Clean</span>
@@ -1464,9 +1478,7 @@
     <div class="hero-right">
       <div class="hero-logo-display">
         <div class="hero-brand">
-          <svg class="emblem" viewBox="0 0 64 64"><use href="#hc-emblem"/></svg>
-          <div class="hero-brand-name">Habitacle</div>
-          <div class="hero-brand-sub">CLEAN</div>
+          <img class="emblem" src="logo/logo-hc.jpg" alt="Logo Habitacle Clean — Detailing intérieur" width="640" height="640">
         </div>
       </div>
     </div>
@@ -1640,6 +1652,23 @@
           <h3>Coffre</h3>
           <p>Feuilles, sable et déchets retirés, moquette aspirée et shampouinée.</p>
         </div>
+      </div>
+    </div>
+
+    <div class="ba-card ba-feature">
+      <div class="ba-compare">
+        <img src="photos/apres-cuir.jpg" alt="Siège en cuir après nettoyage et soin" loading="lazy">
+        <img src="photos/avant-cuir.jpg" alt="Siège en cuir avant nettoyage" class="ba-before" loading="lazy">
+        <span class="ba-tag before">Avant</span>
+        <span class="ba-tag after">Après</span>
+        <div class="ba-handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+        <div class="ba-placeholder">Photo avant / après<br>à venir</div>
+      </div>
+      <div class="ba-caption">
+        <span class="ba-proof-label">Soin du cuir</span>
+        <h3>Siège cuir surpiqué</h3>
+        <p>Avant : un cuir brillant et gras, encrassé par le sébum et la poussière. Après : nettoyé en douceur, nourri et protégé, il retrouve son aspect mat d'origine et sa souplesse.</p>
       </div>
     </div>
 
@@ -2034,7 +2063,7 @@
 
 <!-- ===== FOOTER ===== -->
 <footer>
-  <svg class="footer-emblem" viewBox="0 0 64 64"><use href="#hc-emblem"/></svg>
+  <img class="footer-emblem" src="logo/logo-hc-160.jpg" alt="" width="96" height="96" loading="lazy">
   <div class="footer-logo">Habitacle Clean</div>
   <div class="footer-tag">— L'art de l'habitacle —</div>
   <div class="footer-info">
